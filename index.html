@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Chess Game - AI Custom Pieces</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="game-header">
+        <h1>♔ Chess Game ♚</h1>
+        <p class="game-subtitle">Featuring AI-Generated Custom Fantasy Pieces</p>
+    </header>
+    
+    <div class="game-container">
+        <div class="board-container">
+            <div id="chessboard"></div>
+        </div>
+        
+        <div class="info-panel">
+            <h2>Game Info</h2>
+            
+            <div class="turn-indicator">
+                Current Turn: <span id="current-turn">White</span>
+            </div>
+            
+            <div class="captured-pieces">
+                <h3>Captured by White</h3>
+                <div class="captured-row" id="captured-white"></div>
+                
+                <h3>Captured by Black</h3>
+                <div class="captured-row" id="captured-black"></div>
+            </div>
+            
+            <div class="move-history">
+                <div class="move-history-header">Move History</div>
+                <div id="moves-list"></div>
+            </div>
+            
+            <div class="game-status" id="game-status"></div>
+            
+            <div class="buttons">
+                <button onclick="resetGame()" id="new-game-btn">New Game</button>
+                <button onclick="undoMove()" id="undo-btn">Undo</button>
+                <button onclick="toggleSound()" id="sound-btn" title="Toggle Sound">🔊</button>
+            </div>
+        </div>
+
+        <div class="custom-panel">
+            <h2>✨ AI Custom Pieces</h2>
+            <p class="custom-panel-desc">Play with bespoke AI-generated figurines</p>
+
+            <div class="custom-controls-box">
+                <div class="control-row master-row">
+                    <span class="control-label-main">Enable AI Pieces</span>
+                    <label class="switch-toggle">
+                        <input type="checkbox" id="toggle-custom-all" checked onchange="toggleAllCustomPieces(this.checked)">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="piece-subtoggles">
+                    <label class="subtoggle-item">
+                        <input type="checkbox" id="toggle-knight" checked onchange="togglePieceType('knight', this.checked)">
+                        <span class="subtoggle-box"></span>
+                        <span class="subtoggle-text">⚔️ Winged Knights</span>
+                    </label>
+                    <label class="subtoggle-item">
+                        <input type="checkbox" id="toggle-queen" checked onchange="togglePieceType('queen', this.checked)">
+                        <span class="subtoggle-box"></span>
+                        <span class="subtoggle-text">👑 Cosmic Queens</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="showcase-section">
+                <h3>Piece Showcase & Lore</h3>
+                <div class="showcase-cards" id="showcase-cards">
+                    <!-- Populated dynamically via script.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pawn Promotion Modal -->
+    <div class="promotion-modal" id="promotion-modal">
+        <div class="promotion-content">
+            <h3>Pawn Promotion</h3>
+            <p>Select a piece to promote your pawn:</p>
+            <div class="promotion-options" id="promotion-options">
+                <!-- Options populated dynamically based on current player color -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Artwork Lightbox Modal -->
+    <div class="artwork-modal" id="artwork-modal" onclick="closeArtworkModal(event)">
+        <div class="artwork-modal-content" onclick="event.stopPropagation()">
+            <button class="artwork-close-btn" onclick="closeArtworkModal()">&times;</button>
+            <div class="artwork-modal-body">
+                <div class="artwork-img-wrapper">
+                    <img id="artwork-modal-img" src="" alt="Custom Piece Artwork">
+                </div>
+                <div class="artwork-modal-info">
+                    <span class="artwork-badge" id="artwork-modal-badge">AI Custom Figurine</span>
+                    <h3 id="artwork-modal-title">Piece Title</h3>
+                    <div class="artwork-modal-role" id="artwork-modal-role">Role</div>
+                    <p class="artwork-modal-lore" id="artwork-modal-lore">Lore details...</p>
+                    <div class="artwork-modal-meta" id="artwork-modal-meta"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
